@@ -2,56 +2,50 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://nyeiofficial.in/</loc>
-    <lastmod>2026-06-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
-    <loc>https://nyeiofficial.in/about.html</loc>
-    <lastmod>2026-06-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://nyeiofficial.in/about</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
-    <loc>https://nyeiofficial.in/programs.html</loc>
-    <lastmod>2026-06-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://nyeiofficial.in/programs</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
-    <loc>https://nyeiofficial.in/leadership.html</loc>
-    <lastmod>2026-06-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://nyeiofficial.in/schools</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
-    <loc>https://nyeiofficial.in/our-beginning.html</loc>
-    <lastmod>2026-06-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://nyeiofficial.in/volunteer</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
-    <loc>https://nyeiofficial.in/why-nyei-exists.html</loc>
-    <lastmod>2026-06-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://nyeiofficial.in/disha-council</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
-    <loc>https://nyeiofficial.in/towards-bharat-2048.html</loc>
-    <lastmod>2026-06-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://nyeiofficial.in/leadership</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
-    <loc>https://nyeiofficial.in/documentation.html</loc>
-    <lastmod>2026-06-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://nyeiofficial.in/towards-bharat-2048</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
-    <loc>https://nyeiofficial.in/contact.html</loc>
-    <lastmod>2026-06-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://nyeiofficial.in/documentation</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://nyeiofficial.in/contact</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://nyeiofficial.in/privacy</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://nyeiofficial.in/safeguarding</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
 </urlset>

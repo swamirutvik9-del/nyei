@@ -13,10 +13,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // --- Active nav link ---
-  const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+  // the host serves /about for about.html, so compare without the extension
+  const slug = p => p.split('/').pop().replace(/\.html$/, '') || 'index';
+  const currentPage = slug(window.location.pathname);
   document.querySelectorAll('.nav-link').forEach(link => {
     const href = link.getAttribute('href');
-    if (href === currentPage || (currentPage === '' && href === 'index.html')) {
+    if (slug(href) === currentPage) {
       link.classList.add('active');
     }
   });
@@ -28,6 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
     toggle.addEventListener('click', () => {
       toggle.classList.toggle('open');
       navLinks.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', navLinks.classList.contains('open'));
     });
     // Close on link click
     navLinks.querySelectorAll('.nav-link').forEach(link => {
@@ -69,81 +72,29 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
   }
 
-  // --- Contact form submit ---
-  const contactForm = document.getElementById('contactForm');
-  if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
+  // --- Forms (Formspree) ---
+  document.querySelectorAll('form[data-ajax]').forEach(form => {
+    const status = form.querySelector('.form-status');
+    const btn = form.querySelector('button[type="submit"]');
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const btn = contactForm.querySelector('button[type="submit"]');
-      const originalText = btn.textContent;
-      btn.textContent = 'Submitting…';
+      const label = btn.textContent;
       btn.disabled = true;
-      setTimeout(() => {
-        btn.textContent = '✓ Message Received';
-        btn.style.background = '#1A6B3A';
-        setTimeout(() => {
-          btn.textContent = originalText;
-          btn.disabled = false;
-          btn.style.background = '';
-          contactForm.reset();
-        }, 3000);
-      }, 1200);
-    });
-  }
-
-  // ─── Team Carousel ───────────────────────────────────
-  const carousel = document.getElementById('teamCarousel');
-  if (carousel) {
-    const cards = carousel.querySelectorAll('.team-card');
-    const prevBtn = document.getElementById('teamPrev');
-    const nextBtn = document.getElementById('teamNext');
-    const dotsEl = document.getElementById('teamDots');
-    let currentIndex = 0;
-
-    function getVisible() {
-      const w = window.innerWidth;
-      if (w <= 480) return 1;
-      if (w <= 900) return 2;
-      return 4; // show all 4 at once on desktop
-    }
-
-    function buildDots() {
-      dotsEl.innerHTML = '';
-      const visible = getVisible();
-      const total = Math.ceil(cards.length / visible);
-      for (let i = 0; i < total; i++) {
-        const d = document.createElement('button');
-        d.className = 'team-dot' + (i === 0 ? ' active' : '');
-        d.setAttribute('aria-label', 'Go to slide ' + (i + 1));
-        d.addEventListener('click', () => goTo(i));
-        dotsEl.appendChild(d);
+      btn.textContent = 'Submitting…';
+      status.textContent = '';
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error('Form submission failed');
+        status.textContent = form.dataset.success;
+        status.classList.remove('error');
+        form.reset();
+      } catch (err) {
+        status.textContent = 'Something went wrong. Please email us at contact@nyeiofficial.in';
+        status.classList.add('error');
       }
-    }
-
-    function goTo(index) {
-      const visible = getVisible();
-      const total = Math.ceil(cards.length / visible);
-      currentIndex = Math.max(0, Math.min(index, total - 1));
-      const cardWidth = cards[0].offsetWidth + 24; // gap = 1.5rem = 24px
-      carousel.style.transform = `translateX(-${currentIndex * cardWidth * visible}px)`;
-      dotsEl.querySelectorAll('.team-dot').forEach((d, i) => {
-        d.classList.toggle('active', i === currentIndex);
-      });
-    }
-
-    prevBtn && prevBtn.addEventListener('click', () => goTo(currentIndex - 1));
-    nextBtn && nextBtn.addEventListener('click', () => goTo(currentIndex + 1));
-
-    // Touch swipe support
-    let touchStartX = 0;
-    carousel.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
-    carousel.addEventListener('touchend', e => {
-      const diff = touchStartX - e.changedTouches[0].clientX;
-      if (Math.abs(diff) > 40) goTo(currentIndex + (diff > 0 ? 1 : -1));
-    }, { passive: true });
-
-    buildDots();
-    window.addEventListener('resize', () => { buildDots(); goTo(0); });
-  }
+      btn.disabled = false;
+      btn.textContent = label;
+    });
+  });
 
 });
